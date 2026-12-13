@@ -1,0 +1,50 @@
+name: CI
+
+# ---------------------------------------------------------------------------
+# The offline suite (unit, contract and regression guards) on every push to
+# main and every pull request against it. The live suite needs AWS
+# credentials, so it stays a local `jolt -M:live` run. Start this by hand from
+# the Actions tab or with `gh workflow run ci.yml -f jolt-version=0.8.x` to try
+# another jolt.
+# ---------------------------------------------------------------------------
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      jolt-version:
+        description: "jolt version to install (blank = the pinned JOLT_VERSION below)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  # Pinned so a jolt release published overnight can't turn CI red on a tree
+  # nobody touched. Bump it in its own commit. A workflow_dispatch run with the
+  # jolt-version input tries a candidate without moving the pin.
+  JOLT_VERSION: ${{ inputs.jolt-version || '0.8.34' }}
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: jlt-commons/setup-jolt@v1
+        with:
+          version: ${{ env.JOLT_VERSION }}
+
+      - name: Test
+        run: jolt -M:test

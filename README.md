@@ -100,9 +100,14 @@ jolt -M:test              # offline: unit, contract, regression guards
 AWS_PROFILE=you jolt -M:live   # live, needs credentials
 ```
 
+CI runs the offline suite on Linux and macOS for every pull request and push to
+`main`, against the jolt pinned in `.github/workflows/ci.yml`. The live suite
+needs credentials, so it only runs by hand.
+
 ## Requirements
 
-Jolt v0.8.9 or later. The suites are run on v0.8.10.
+Jolt v0.8.9 or later. The live suite was last run on v0.8.10, and CI runs the
+offline suite on v0.8.34.
 
 ## License
 

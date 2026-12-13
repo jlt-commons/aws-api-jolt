@@ -10,23 +10,23 @@
 
         jolt-lang/xml
         {:git/url "https://github.com/jolt-lang/xml"
-         :git/sha "90706d59f7c3d6ec2b3f754ec88399650ce1934e"}
+         :git/tag "v0.0.3" :git/sha "90706d59f7c3d6ec2b3f754ec88399650ce1934e"}
         ;; SigV4 needs MessageDigest and Mac. http-client pulls crypto in
         ;; transitively for TLS, but signing must not depend on a transport's
         ;; transitive dependency, so it is declared here too.
         jolt-lang/crypto
         {:git/url "https://github.com/jolt-lang/crypto"
-         :git/sha "98928b65d5a5ed2d643bf5b90e0abf4eeb881b44"}
+         :git/tag "v0.6.0" :git/sha "98928b65d5a5ed2d643bf5b90e0abf4eeb881b44"}
         ;; data.json 2.5.2 reaches for java.time.format.DateTimeFormatter.
         jolt-lang/time
         {:git/url "https://github.com/jolt-lang/time"
-         :git/sha "e8940a9dd19391fedc85149f74f91d6850940ada"}
+         :git/tag "v0.0.20" :git/sha "e8940a9dd19391fedc85149f74f91d6850940ada"}
         jolt-lang/logging
         {:git/url "https://github.com/jolt-lang/logging"
-         :git/sha "ec6747e55583118d881faf4ab41e68d7e587ce4c"}
+         :git/tag "v0.0.2" :git/sha "ec6747e55583118d881faf4ab41e68d7e587ce4c"}
         jolt-lang/http-client
         {:git/url "https://github.com/jolt-lang/http-client"
-         :git/sha "4763b4682002e9233822fccff74b8d295e3c3ad8"}}
+         :git/tag "v0.1.13" :git/sha "4763b4682002e9233822fccff74b8d295e3c3ad8"}}
 
  :aliases {:test {:extra-paths ["test"]
                   :extra-deps {com.cognitect.aws/endpoints {:mvn/version "1.1.12.772"}

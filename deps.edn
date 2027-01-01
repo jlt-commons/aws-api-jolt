@@ -20,13 +20,13 @@
         ;; data.json 2.5.2 reaches for java.time.format.DateTimeFormatter.
         jolt-lang/time
         {:git/url "https://github.com/jolt-lang/time"
-         :git/tag "v0.0.26" :git/sha "8b92782b6282e12072642e180fe06efc784c316f"}
+         :git/tag "v0.1.2" :git/sha "ee6a3d33b74c7aef96ec096c254e5427a8a624c8"}
         jolt-lang/logging
         {:git/url "https://github.com/jolt-lang/logging"
          :git/tag "v0.0.3" :git/sha "35b73131991336d6d008078016f2f87497fa713d"}
         jolt-lang/http-client
         {:git/url "https://github.com/jolt-lang/http-client"
-         :git/tag "v0.1.14" :git/sha "20b5d25c265094f380f31c32f8d69c742fe5cc46"}}
+         :git/tag "v0.1.15" :git/sha "8c87f258153581d0e98bf556b0b2e091eae0339e"}}
 
  :aliases {:test {:extra-paths ["test"]
                   :extra-deps {com.cognitect.aws/endpoints {:mvn/version "1.1.12.772"}
